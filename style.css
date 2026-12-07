@@ -396,6 +396,32 @@ body::before {
     margin-top: 0.25rem;
 }
 
+/* Right Column: Units Toggle & Local Time */
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+}
+
+.local-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.clock-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--accent-blue);
+    opacity: 0.85;
+    flex-shrink: 0;
+}
+
 /* Units Toggle */
 .unit-toggle {
     display: flex;

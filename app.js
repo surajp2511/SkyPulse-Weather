@@ -38,6 +38,7 @@ const loadingOverlay = document.getElementById("loadingOverlay");
 const cityNameEl = document.getElementById("cityName");
 const countryCodeEl = document.getElementById("countryCode");
 const currentDateEl = document.getElementById("currentDate");
+const localTimeEl = document.getElementById("localTime");
 const weatherIconEl = document.getElementById("weatherIcon");
 const temperatureEl = document.getElementById("temperature");
 const tempUnitEl = document.getElementById("tempUnit");
@@ -93,10 +94,26 @@ function formatTime(unixSeconds, timezoneOffsetSeconds = 0) {
 
 /**
  * Format current date string for header (e.g. "Saturday, 24 October")
+ * adjusted to the searched city's timezone offset in seconds.
  */
-function formatCurrentDate() {
-    const options = { weekday: 'long', day: 'numeric', month: 'long' };
-    return new Date().toLocaleDateString('en-US', options);
+function formatCurrentDate(timezoneOffsetSeconds = 0) {
+    const localUtcMs = Date.now() + timezoneOffsetSeconds * 1000;
+    const date = new Date(localUtcMs);
+    return date.toLocaleDateString('en-US', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        timeZone: 'UTC'
+    });
+}
+
+/**
+ * Update the city's live local time readout in the header.
+ */
+function updateLocalTime(timezoneOffsetSeconds = 0) {
+    if (!localTimeEl) return;
+    const nowUnixSeconds = Math.floor(Date.now() / 1000);
+    localTimeEl.textContent = formatTime(nowUnixSeconds, timezoneOffsetSeconds);
 }
 
 /**
@@ -211,9 +228,11 @@ async function fetchWeather(city) {
  */
 function renderWeatherUI(data) {
     // 1. Location & Header Info
+    const timezoneOffset = data.timezone || 0;
     cityNameEl.textContent = data.name;
     countryCodeEl.textContent = data.sys?.country || "—";
-    currentDateEl.textContent = formatCurrentDate();
+    currentDateEl.textContent = formatCurrentDate(timezoneOffset);
+    updateLocalTime(timezoneOffset);
 
     // 2. Weather Condition & Icon
     const weatherObj = data.weather && data.weather[0] ? data.weather[0] : null;
@@ -261,11 +280,10 @@ function renderWeatherUI(data) {
     visibilityEl.textContent = `${visibilityKm} km`;
 
     // Sunrise & Sunset with city's timezone offset
-    const timezoneOffset = data.timezone || 0;
-    if (data.sys?.sunrise) {
+    if (sunriseEl && data.sys?.sunrise) {
         sunriseEl.textContent = formatTime(data.sys.sunrise, timezoneOffset);
     }
-    if (data.sys?.sunset) {
+    if (sunsetEl && data.sys?.sunset) {
         sunsetEl.textContent = formatTime(data.sys.sunset, timezoneOffset);
     }
 }
@@ -366,4 +384,11 @@ copyJsonBtn.addEventListener("click", async () => {
 window.addEventListener("DOMContentLoaded", () => {
     customApiKeyInput.value = currentApiKey;
     fetchWeather("London");
+
+    // Keep the displayed city's local time in sync every 30 seconds
+    setInterval(() => {
+        if (currentWeatherData) {
+            updateLocalTime(currentWeatherData.timezone || 0);
+        }
+    }, 30000);
 });

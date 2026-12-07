@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- python -m http.server 8000 use this cmd to run the web application -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="SkyPulse Weather - Real-time global weather app with live API testing, temperature, humidity, wind speed, and meteorological data.">
@@ -101,10 +102,19 @@
                     <p id="currentDate" class="date-text">--</p>
                 </div>
 
-                <!-- Unit Switcher -->
-                <div class="unit-toggle" aria-label="Temperature Units">
-                    <button id="unitCelsius" class="unit-btn active" title="Celsius">°C</button>
-                    <button id="unitFahrenheit" class="unit-btn" title="Fahrenheit">°F</button>
+                <!-- Unit Switcher & City Local Time -->
+                <div class="header-right">
+                    <div class="unit-toggle" aria-label="Temperature Units">
+                        <button id="unitCelsius" class="unit-btn active" title="Celsius">°C</button>
+                        <button id="unitFahrenheit" class="unit-btn" title="Fahrenheit">°F</button>
+                    </div>
+                    <div class="local-time" id="localTimeWrapper" title="Local time at location">
+                        <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span id="localTime">--:--</span>
+                    </div>
                 </div>
             </div>
 
