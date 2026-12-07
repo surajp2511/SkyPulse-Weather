@@ -407,18 +407,22 @@ body::before {
 .local-time {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    font-size: 0.85rem;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 0.8rem;
     font-weight: 500;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.88);
     font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2px;
 }
 
 .clock-icon {
-    width: 14px;
-    height: 14px;
-    color: var(--accent-blue);
-    opacity: 0.85;
+    width: 13px;
+    height: 13px;
+    color: rgba(255, 255, 255, 0.65);
     flex-shrink: 0;
 }
 
